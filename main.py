@@ -1,9 +1,21 @@
+"""Three-minute barista: cold brew concentrate, weighed in grams."""
+
 import os
 
-LINE = '100g coarse coffee + 800g cold water in a jar; steep 12h, filter, dilute 1:1. Secret: wet grounds first, never stir after hour one — bitterness stays out.'
+RECIPE = (
+    "100g coarse coffee + 800g cold water, jar, 12h steep, filter, "
+    "dilute 1:1. Secret: wet the grounds first and never stir "
+    "after hour one \u2014 bitterness stays out."
+)
 
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
-print(LINE)
+
+def main() -> None:
+    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(RECIPE + "\n")
+    print(RECIPE)
+
+
+if __name__ == "__main__":
+    main()
